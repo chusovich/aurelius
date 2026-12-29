@@ -1,0 +1,8 @@
+keys:
+  - &odysseus age1uqwyzamtsqc770kpfqnl38ul24rkex2mur6s6xn8p2c27md0j5ys3gax74
+
+creation_rules:
+  - path_regex: secrets/nebula-odysseus\.yaml$
+    key_groups:
+      - age:
+          - *odysseus

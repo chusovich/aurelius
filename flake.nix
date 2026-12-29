@@ -19,7 +19,16 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-
+    # Decrypts secrets at activation time
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # HelixNotes desktop notes application
+    helixnotes = {
+      url = "gitlab:ArkHost/HelixNotes";
+ #     inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ nixpkgs, home-manager, ... }:
@@ -32,6 +41,8 @@
       modules = [
         configuration
         home-manager.nixosModules.home-manager
+        inputs.sops-nix.nixosModules.sops
+#        { nixpkgs.overlays = [ helixnotesOverlay ]; }
       ];
     };
   in {
