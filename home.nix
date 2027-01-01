@@ -9,6 +9,7 @@
     ./modules/home/helix.nix
     ./modules/home/adguardian.nix
     ./modules/home/rbw.nix
+    ./modules/home/telegram.nix
   ];
 
   programs.zen-browser.enable = true;
