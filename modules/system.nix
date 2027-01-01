@@ -27,6 +27,11 @@
     just
     bottom
     mcp-nixos
+    cargo
+    rustc
+    rustfmt
+    clippy
+    rust-analyzer
   ];
 
   # Keep the state version from the original system configuration.
