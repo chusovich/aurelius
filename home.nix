@@ -3,52 +3,55 @@
 {
   imports = [
     inputs.zen-browser.homeModules.beta
-    # or inputs.zen-browser.homeModules.twilight
-    # or inputs.zen-browser.homeModules.twilight-official
     ./modules/home/helixnotes.nix
+    ./modules/home/terminal.nix
+    ./modules/home/opencode.nix
+    ./modules/home/helix.nix
+    ./modules/home/adguardian.nix
+    ./modules/home/rbw.nix
   ];
 
   programs.zen-browser.enable = true;
+  programs.bash.enable = true;
+  programs.alacritty.theme = "dark_pride";
+
+  dconf.settings."org/gnome/desktop/a11y/applications" = {
+    screen-keyboard-enabled = true;
+  };
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "Caleb Husovich";
+      email = "calebmhusovich@gmail.com";
+    };
+  };
+
+  programs.gh = {
+    enable = true;
+    settings = {
+      version = 1;
+      git_protocol = "https";
+      prompt = "enabled";
+      prefer_editor_prompt = "disabled";
+      aliases.co = "pr checkout";
+      clipboard = "enabled";
+      color_labels = "disabled";
+      accessible_colors = "disabled";
+      accessible_prompter = "disabled";
+      spinner = "enabled";
+    };
+  };
 
   # Set home directory and username
   home.username = "calebh";
   home.homeDirectory = "/home/calebh";
 
   home.packages = with pkgs; [
-    firefox
-    git
-    gh
-    just
     vscodium
     chromium
-    freecad
-    kicad
-    obsidian
     helixnotes
   ];
 
-  # Helix
-  programs.helix = {
-    enable = true;
-
-    settings = {
-      theme = "onedark";
-
-      keys.insert = {
-        "j" = {
-          "k" = "normal_mode";
-        };
-      };
-    };
-  };
-
-  # This value determines the home Manager release that your
-  # configuration is compatible with. This helps avoid breakage
-  # when a new home Manager release introduces backwards
-  # incompatible changes.
-  #
-  # You can update home Manager without changing this value. See
-  # the home Manager release notes for a list of state version
-  # changes in each release.
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.11";
 }
